@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clarity — Understanding Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#121212',
+                        darkNavy: '#1C2541',
+                        accentCyan: '#48CAE4',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212;
+            color: #FFFFFF;
+            scroll-behavior: smooth;
+        }
+        .glass-card {
+            background: rgba(28, 37, 65, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-card:hover {
+            background: rgba(28, 37, 65, 0.6);
+            border-color: rgba(72, 202, 228, 0.3);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1C2541;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #48CAE4;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-charcoal/80 backdrop-blur-md border-b border-white/5 px-6 lg:px-16 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <span class="text-xl font-bold tracking-wider text-white">CLARITY</span>
+            <div class="h-4 w-[1px] bg-white/20"></div>
+            <span class="text-xs tracking-widest text-white/50 uppercase hidden sm:inline">Understanding Infrastructure</span>
+        </div>
+        <div>
+            <a href="#cta-footer" class="inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold tracking-wider text-charcoal bg-accentCyan rounded-none hover:bg-white transition-all duration-300 uppercase">
+                Book a Discovery Session
+            </a>
+        </div>
+    </nav>
+
+    <main class="w-full">
+
+        <section id="hero" class="min-h-screen w-full flex flex-col justify-center items-center px-6 lg:px-16 pt-20 relative bg-gradient-to-b from-charcoal via-charcoal to-darkNavy/20">
+            <div class="max-w-5xl text-center space-y-8 z-10">
+                <p class="text-xs font-bold tracking-widest text-accentCyan uppercase"></p>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-light tracking-tight text-white leading-tight">
+                    The pioneer of a new category: <br>
+                    <span class="font-medium text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-accentCyan">Understanding Infrastructure</span>
+                </h1>
+                <p class="text-base md:text-xl text-white/60 font-light max-w-3xl mx-auto leading-relaxed">
+                    In a modern landscape optimized for communication velocity and channel volume, actual human alignment and structured semantic comprehension have become profoundly scarce. Clarity reorganizes underlying human meaning.
+                </p>
+                <div class="pt-4">
+                    <a href="#cta-footer" class="inline-flex items-center justify-center px-8 py-4 text-xs font-semibold tracking-widest text-charcoal bg-accentCyan rounded-none hover:bg-white hover:scale-105 transition-all duration-300 uppercase">
+                        Book a Discovery Session
+                    </a>
+                </div>
+            </div>
+            <div class="absolute inset-0 opacity-5 pointer-events-none flex justify-between px-16 z-0">
+                <div class="w-[1px] h-full bg-white"></div>
+                <div class="w-[1px] h-full bg-white hidden md:block"></div>
+                <div class="w-[1px] h-full bg-white hidden md:block"></div>
+                <div class="w-[1px] h-full bg-white"></div>
+            </div>
+        </section>
+
+        <section id="problem" class="min-h-screen w-full flex flex-col justify-center px-6 lg:px-16 py-20 bg-charcoal border-y border-white/5 relative">
+            <div class="max-w-7xl mx-auto w-full space-y-16">
+                <div class="space-y-4">
+                    <span class="text-xs font-semibold tracking-widest text-accentCyan uppercase">The Problem</span>
+                    <h2 class="text-3xl md:text-5xl font-light tracking-tight text-white">We are drowning in communication,<br><span class="font-medium">and starving for understanding.</span></h2>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <p class="text-lg text-white/70 font-light leading-relaxed">
+                            Modern society has unprecedented access to communication channels—meetings, conversations, emails, texts, presentations, and voice messages dominate our environments.
+                        </p>
+                        <blockquote class="border-l-2 border-accentCyan pl-6 py-2 my-6 text-white/50 italic font-light">
+                            "The issue is not communication volume. The issue is a lack of understanding."
+                        </blockquote>
+                    </div>
+                    
+                    <div class="border border-white/10 p-8 space-y-6 bg-darkNavy/10 relative">
+                        <div class="absolute top-0 right-0 transform translate-x-1/3 -translate-y-1/3 text-[120px] font-bold text-white/5 font-sans select-none pointer-events-none">!</div>
+                        <h3 class="text-sm font-semibold uppercase tracking-widest text-white/40">Communication Symptoms</h3>
+                        <ul class="space-y-4 text-sm font-light text-white/80">
+                            <li class="flex items-start space-x-3">
+                                <span class="text-accentCyan mt-0.5">▪</span>
+                                <span><strong>Reactive & Fragmented:</strong> Communication scattered across endless transactional tools without a central anchor.</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-accentCyan mt-0.5">▪</span>
+                                <span><strong>Trapped Insights:</strong> High-value ideas remain locked internally because they are unrefined or emotionally dense.</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-accentCyan mt-0.5">▪</span>
+                                <span><strong>Confusing Messaging:</strong> Vague terminology or incomplete articulation of strategy and core intention.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cost-of-inaction" class="min-h-screen w-full flex flex-col justify-center px-6 lg:px-16 py-20 bg-gradient-to-b from-charcoal to-darkNavy/30 relative">
+            <div class="max-w-7xl mx-auto w-full space-y-16">
+                <div class="space-y-4">
+                    <span class="text-xs font-semibold tracking-widest text-white/40 uppercase">Systemic Impact</span>
+                    <h2 class="text-3xl md:text-5xl font-light tracking-tight text-white">The Hidden Cost of <span class="text-accentCyan">Fragmentation</span></h2>
+                    <p class="text-white/50 font-light max-w-xl text-sm">When communication remains unstructured, unclear thinking fractures execution across every critical layer of society and business.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card p-8 flex flex-col justify-between transition-all duration-300 min-h-[280px]">
+                        <div>
+                            <span class="text-xs font-mono text-accentCyan/60 block mb-4">01 // INDIVIDUALS</span>
+                            <h3 class="text-xl font-medium text-white mb-4">Trapped Thoughts</h3>
+                            <ul class="space-y-2 text-sm text-white/60 font-light">
+                                <li>• Struggle to cleanly organize deep thoughts</li>
+                                <li>• Difficulty articulating raw emotions</li>
+                                <li>• Paralysis in navigating existential transitions</li>
+                            </ul>
+                        </div>
+                        <p class="text-xs tracking-wider uppercase text-white/30 pt-6">Result: Emotional Isolation</p>
+                    </div>
+
+                    <div class="glass-card p-8 flex flex-col justify-between transition-all duration-300 min-h-[280px]">
+                        <div>
+                            <span class="text-xs font-mono text-accentCyan/60 block mb-4">02 // RELATIONSHIPS</span>
+                            <h3 class="text-xl font-medium text-white mb-4">Reactive Friction</h3>
+                            <ul class="space-y-2 text-sm text-white/60 font-light">
+                                <li>• Misunderstood underlying intentions</li>
+                                <li>• Historical reactive friction loops</li>
+                                <li>• Complete misalignment of unshared expectations</li>
+                            </ul>
+                        </div>
+                        <p class="text-xs tracking-wider uppercase text-white/30 pt-6">Result: Relationship Gaps</p>
+                    </div>
+
+                    <div class="glass-card p-8 flex flex-col justify-between transition-all duration-300 min-h-[280px]">
+                        <div>
+                            <span class="text-xs font-mono text-accentCyan/60 block mb-4">03 // ORGANIZATIONS</span>
+                            <h3 class="text-xl font-medium text-white mb-4">Diluted Execution</h3>
+                            <ul class="space-y-2 text-sm text-white/60 font-light">
+                                <li>• Dilution of core strategic vision</li>
+                                <li>• Misalignment across functional teams</li>
+                                <li>• Weakened execution and missed market windows</li>
+                            </ul>
+                        </div>
+                        <p class="text-xs tracking-wider uppercase text-white/30 pt-6">Result: Strategic Stagnation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="metaphor" class="min-h-screen w-full flex flex-col justify-center px-6 lg:px-16 py-20 bg-charcoal relative">
+            <div class="max-w-5xl mx-auto w-full space-y-16 text-center">
+                <div class="space-y-4">
+                    <span class="text-xs font-semibold tracking-widest text-accentCyan uppercase">The Core Axiom</span>
+                    <h2 class="text-3xl md:text-5xl font-light tracking-tight text-white">Insight is <span class="font-medium italic">Internal</span></h2>
+                    <p class="text-white/60 font-light max-w-2xl mx-auto text-base leading-relaxed">
+                        Individuals and enterprise systems rarely suffer from a deficit of baseline intelligence or psychological capability. Instead, they lack the foundational cognitive architecture necessary to organize, navigate, and exploit the insights they already possess.
+                    </p>
+                </div>
+
+                <div class="py-12 max-w-4xl mx-auto relative">
+                    <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-8 relative z-10">
+                        <div class="p-6 border border-white/5 bg-charcoal rounded-none">
+                            <span class="text-xs uppercase tracking-widest text-white/40 block mb-2">Input Layer</span>
+                            <span class="text-lg font-light text-white/80">Chaotic Communication Fragmented Data</span>
+                        </div>
+                        <div class="flex flex-col items-center justify-center space-y-2">
+                            <span class="text-xs font-mono text-accentCyan uppercase tracking-widest">The Pivot</span>
+                            <div class="w-full h-[1px] bg-gradient-to-r from-white/10 via-accentCyan to-white/10 hidden md:block"></div>
+                            <span class="text-xs text-white/40 font-light">Clarity Infrastructure Layer</span>
+                        </div>
+                        <div class="p-6 border border-accentCyan/30 bg-darkNavy/20 rounded-none">
+                            <span class="text-xs uppercase tracking-widest text-accentCyan block mb-2">Output Layer</span>
+                            <span class="text-lg font-medium text-white">Structured Understanding Coherent Alignment</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-sm font-light text-white/40 max-w-lg mx-auto">
+                    Just as information infrastructure organizes raw data, Clarity organizes human meaning.
+                </p>
+            </div>
+        </section>
+
+        <section id="value-prop" class="min-h-screen w-full flex flex-col justify-center px-6 lg:px-16 py-20 bg-gradient-to-b from-darkNavy/10 to-charcoal relative">
+            <div class="max-w-7xl mx-auto w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-8">
+                        <span class="text-xs font-semibold tracking-widest text-accentCyan uppercase">The Central Insight</span>
+                        <h2 class="text-4xl md:text-6xl font-light tracking-tight text-white leading-tight">
+                            Understanding <br><span class="font-medium text-transparent bg-clip-text bg-gradient-to-r from-accentCyan to-white">Precedes Transformation</span>
+                        </h2>
+                        <p class="text-lg text-white/60 font-light leading-relaxed max-w-xl">
+                            A fundamental flaw in legacy intervention-based models—such as traditional coaching, consulting, or therapy—is the assumption that structured understanding already exists.
+                        </p>
+                        <p class="text-base text-white/80 font-light max-w-xl">
+                            Clarity operates strictly one layer beneath them. Deep, structural understanding is not an accidental byproduct of personal or organizational transformation; it is the strict operational prerequisite for any permanent change to occur.
+                        </p>
+                    </div>
+                    
+                    <div class="lg:col-span-5 space-y-6 p-8 border border-white/5 bg-charcoal/50 backdrop-blur-md">
+                        <h3 class="text-xs font-semibold uppercase tracking-widest text-white/40 border-b border-white/10 pb-4">The Transformation Hierarchy</h3>
+                        <div class="space-y-6">
+                            <div class="space-y-1">
+                                <span class="text-xs font-mono text-accentCyan">03 / ACTION (Peak)</span>
+                                <p class="text-sm text-white/70 font-light">Movement and execution occur naturally from a state of raw comprehension.</p>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="text-xs font-mono text-white/60">02 / ALIGNMENT (Middle)</span>
+                                <p class="text-sm text-white/70 font-light">Meaning is fully shared and multi-party intentions are synchronized.</p>
+                            </div>
+                            <div class="space-y-1 border-l-2 border-accentCyan pl-4">
+                                <span class="text-xs font-mono text-accentCyan font-bold">01 / UNDERSTANDING (Foundation)</span>
+                                <p class="text-sm text-white font-light">Fragmented expressions are captured and organized into visible structural architecture.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="py-32 w-full px-6 lg:px-16 bg-charcoal border-t border-white/5 relative">
+            <div class="max-w-7xl mx-auto w-full space-y-20">
+                <div class="text-center space-y-4">
+                    <span class="text-xs font-semibold tracking-widest text-accentCyan uppercase">The Clarity Operating System</span>
+                    <h2 class="text-3xl md:text-5xl font-light tracking-tight text-white">The 6-Step Wheel</h2>
+                    <p class="text-white/50 font-light max-w-md mx-auto text-sm">A proprietary operational framework that systematically manufactures precise structural understanding from chaotic human inputs.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative">
+                    
+                    <div class="border border-white/5 p-6 space-y-4 bg-darkNavy/5 transition-all duration-300 hover:border-accentCyan/20">
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-light text-white/20 font-mono">I</span>
+                            <span class="text-[10px] tracking-widest text-accentCyan font-mono uppercase bg-accentCyan/10 px-2 py-0.5">Capture</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-white">Listen</h3>
+                        <p class="text-sm text-white/60 font-light leading-relaxed">
+                            Deep, completely uninterrupted capture of semantic meaning and core significance beneath raw verbal or written expression.
+                        </p>
+                    </div>
+
+                    <div class="border border-white/5 p-6 space-y-4 bg-darkNavy/5 transition-all duration-300 hover:border-accentCyan/20">
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-light text-white/20 font-mono">II</span>
+                            <span class="text-[10px] tracking-widest text-accentCyan font-mono uppercase bg-accentCyan/10 px-2 py-0.5">Isolate</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-white">Extract</h3>
+                        <p class="text-sm text-white/60 font-light leading-relaxed">
+                            Systematic isolation of high-value signals from structural noise; mapping out core themes, hidden patterns, and latent intentions.
+                        </p>
+                    </div>
+
+                    <div class="border border-white/5 p-6 space-y-4 bg-darkNavy/5 transition-all duration-300 hover:border-accentCyan/20">
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-light text-white/20 font-mono">III</span>
+                            <span class="text-[10px] tracking-widest text-accentCyan font-mono uppercase bg-accentCyan/10 px-2 py-0.5">Model</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-white">Structure</h3>
+                        <p class="text-sm text-white/60 font-light leading-relaxed">
+                            Translating chaotic, highly fragmented inputs into concrete, highly visible mental architecture, custom models, and visible systems.
+                        </p>
+                    </div>
+
+                    <div class="border border-white/5 p-6 space-y-4 bg-darkNavy/5 transition-all duration-300 hover:border-accentCyan/20">
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-light text-white/20 font-mono">IV</span>
+                            <span class="text-[10px] tracking-widest text-accentCyan font-mono uppercase bg-accentCyan/10 px-2 py-0.5">Refine</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-white">Clarify</h3>
+                        <p class="text-sm text-white/60 font-light leading-relaxed">
+                            Rigorous refinement of complexity into concise, definitive language without descending into reductionist dilution.
+                        </p>
+                    </div>
+
+                    <div class="border border-white/5 p-6 space-y-4 bg-darkNavy/5 transition-all duration-300 hover:border-accentCyan/20">
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-light text-white/20 font-mono">V</span>
+                            <span class="text-[10px] tracking-widest text-accentCyan font-mono uppercase bg-accentCyan/10 px-2 py-0.5">Mirror</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-white">Reflect</h3>
+                        <p class="text-sm text-white/60 font-light leading-relaxed">
+                            Presenting the structural 'Mirror' back to the source, allowing individuals or teams to see their own thoughts organized externally.
+                        </p>
+                    </div>
+
+                    <div class="border border-white/5 p-6 space-y-4 bg-darkNavy/5 transition-all duration-300 hover:border-accentCyan/20">
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-light text-white/20 font-mono">VI</span>
+                            <span class="text-[10px] tracking-widest text-accentCyan font-mono uppercase bg-accentCyan/10 px-2 py-0.5">Align</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-white">Transform</h3>
+                        <p class="text-sm text-white/60 font-light leading-relaxed">
+                            Allowing natural, uncompromised personal alignment, strategic clarity, and decisive movement to emerge from structured comprehension.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="product-breakdown" class="min-h-screen w-full flex flex-col justify-center px-6 lg:px-16 py-20 bg-gradient-to-b from-charcoal via-darkNavy/10 to-charcoal relative">
+            <div class="max-w-7xl mx-auto w-full space-y-16">
+                <div class="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-6">
+                    <div class="space-y-4">
+                        <span class="text-xs font-semibold tracking-widest text-white/40 uppercase">Product Architecture</span>
+                        <h2 class="text-3xl md:text-5xl font-light tracking-tight text-white">From Fragmented Expression <br>to <span class="text-accentCyan font-medium">Tangible Structural Assets</span></h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="border border-white/5 bg-charcoal p-8 space-y-6">
+                        <span class="text-xs uppercase font-mono tracking-widest text-white/40 block border-b border-white/10 pb-2">The Messy Input Layer</span>
+                        <div class="grid grid-cols-2 gap-4 text-sm font-light text-white/70">
+                            <div class="p-4 bg-white/5 border border-white/5">• Live voice memos & raw audio</div>
+                            <div class="p-4 bg-white/5 border border-white/5">• Unstructured brainstorming</div>
+                            <div class="p-4 bg-white/5 border border-white/5">• Scattered journal databases</div>
+                            <div class="p-4 bg-white/5 border border-white/5">• Complex recorded dialog transcripts</div>
+                        </div>
+                    </div>
+
+                    <div class="border border-accentCyan/10 bg-darkNavy/20 p-8 space-y-6">
+                        <span class="text-xs uppercase font-mono tracking-widest text-accentCyan block border-b border-accentCyan/20 pb-2">The Structured Output Layer</span>
+                        <div class="grid grid-cols-2 gap-4 text-sm font-light text-white/80">
+                            <div class="p-4 bg-accentCyan/5 border border-accentCyan/10 font-medium">• Custom Strategic Narratives</div>
+                            <div class="p-4 bg-accentCyan/5 border border-accentCyan/10 font-medium">• Visual Maps & Concept Models</div>
+                            <div class="p-4 bg-accentCyan/5 border border-accentCyan/10 font-medium">• Communication Baselines</div>
+                            <div class="p-4 bg-accentCyan/5 border border-accentCyan/10 font-medium">• Decision-Making Frameworks</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hybrid-engine" class="min-h-screen w-full flex flex-col justify-center px-6 lg:px-16 py-20 bg-charcoal relative">
+            <div class="max-w-6xl mx-auto w-full border border-white/10 bg-gradient-to-br from-charcoal via-darkNavy/40 to-charcoal p-8 md:p-16 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-accentCyan/5 rounded-full blur-[120px] -z-10"></div>
+                
+                <div class="max-w-3xl space-y-8">
+                    <span class="text-xs font-mono tracking-widest text-accentCyan uppercase">The Moat & Proprietary Baseline</span>
+                    <h2 class="text-3xl md:text-5xl font-light tracking-tight text-white">
+                        The Clarity Hybrid Engine: <br>
+                        <span class="font-medium">Human Intelligence + AI Organization</span>
+                    </h2>
+                    <p class="text-base md:text-lg text-white/70 font-light leading-relaxed">
+                        Clarity’s architectural defensibility completely rejects standalone automated parsing. AI alone recognizes syntax, linguistic data packets, and raw structural patterns, but it fundamentally cannot track deep human context, nuanced significance, or emotional intention.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-white/10">
+                        <div class="space-y-2">
+                            <h4 class="text-sm font-semibold tracking-wider uppercase text-white">The Human Layer</h4>
+                            <p class="text-sm text-white/50 font-light leading-relaxed">
+                                Provides authentic semantic empathy, interpretative awareness, and the tracking of implicit context and nuance.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="text-sm font-semibold tracking-wider uppercase text-accentCyan">The AI Engine</h4>
+                            <p class="text-sm text-white/50 font-light leading-relaxed">
+                                Escalates rapid high-volume extraction, multi-modal synthesis, typographic formatting, and multi-vector delivery maps.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="macro-trends" class="min-h-screen w-full flex flex-col justify-center px-6 lg:px-16 py-20 bg-gradient-to-b from-charcoal to-darkNavy/20 relative">
+            <div class="max-w-7xl mx-auto w-full space-y-16">
+                <div class="space-y-4 text-center lg:text-left">
+                    <span class="text-xs font-semibold tracking-widest text-accentCyan uppercase">Why Now</span>
+                    <h2 class="text-3xl md:text-5xl font-light tracking-tight text-white">Three Converging Structural Forces</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="p-8 border border-white/5 bg-charcoal/40 space-y-4">
+                        <div class="text-xs font-mono text-white/40">01 // MACRO SYSTEM</div>
+                        <h3 class="text-lg font-medium text-white">Information Overload</h3>
+                        <p class="text-sm text-white/60 font-light leading-relaxed">
+                            Societal channels are completely flooded with text, communication volume, and constant connectivity, forcing severe cognitive noise saturation.
+                        </p>
+                    </div>
+
+                    <div class="p-8 border border-white/5 bg-charcoal/40 space-y-4">
+                        <div class="text-xs font-mono text-accentCyan">02 // TECHNOLOGICAL RAPIDITY</div>
+                        <h3 class="text-lg font-medium text-white">AI Advanced Synthesis</h3>
+                        <p class="text-sm text-white/60 font-light leading-relaxed">
+                            Algorithmic engines can now process, parse, and map sprawling language corpuses instantly when bounded by a definitive methodology.
+                        </p>
+                    </div>
+
+                    <div class="p-8 border border-white/5 bg-charcoal/40 space-y-4">
+                        <div class="text-xs font-mono text-white/40">03 // EXISTENTIAL EXPECTATION</div>
+                        <h3 class="text-lg font-medium text-white">The Desired Human Anchor</h3>
+                        <p class="text-sm text-white/60 font-light leading-relaxed">
+                            High-performing cohorts, scaling partnerships, and enterprise leaders are actively rejecting surface-level advice in search of objective internal truth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="transformation-matrix" class="py-32 w-full px-6 lg:px-16 bg-charcoal border-y border-white/5 relative">
+            <div class="max-w-7xl mx-auto w-full space-y-16">
+                <div class="space-y-4">
+                    <span class="text-xs font-semibold tracking-widest text-accentCyan uppercase">Strategic Verticals Map</span>
+                    <h2 class="text-3xl md:text-5xl font-light tracking-tight text-white">The Input vs. Output Architecture Matrix</h2>
+                </div>
+
+                <div class="w-full overflow-x-auto border border-white/10 bg-charcoal">
+                    <table class="w-full text-left text-sm font-light whitespace-nowrap lg:whitespace-normal">
+                        <thead>
+                            <tr class="border-b border-white/10 uppercase font-mono tracking-wider text-xs text-white/40 bg-white/5">
+                                <th class="p-6 w-1/4">Vertical Sector</th>
+                                <th class="p-6 w-3/8">The Messy Input Layer</th>
+                                <th class="p-6 w-3/8 text-accentCyan">The Structured Architecture Output</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5 text-white/80">
+                            <tr>
+                                <td class="p-6 font-medium text-white">High-Net-Worth Legacy & Estate Transitions</td>
+                                <td class="p-6 text-white/60">Fragmented, emotionally defensive oral arguments; sensitive written diaries regarding sibling dynamics; competing family intentions.</td>
+                                <td class="p-6 text-accentCyan font-light">Defused, objective Family Intention Map & Decision Architecture positioned clean upstream from legal execution.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 font-medium text-white">Pre-Marital & Strategic Relational Pivots</td>
+                                <td class="p-6 text-white/60">Unstructured voice memos detailing unshared anxieties; individual notes mapping distinct visions of future lifestyle dynamics.</td>
+                                <td class="p-6 text-accentCyan font-light">Cohesive Relationship Expectation Matrix establishing concrete communication baselines before legal integration.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 font-medium text-white">Mid-Life Identity & Executive Redirection</td>
+                                <td class="p-6 text-white/60">Years of chaotic personal journals; disjointed voice notes outlining identity loss and unrefined non-corporate milestones.</td>
+                                <td class="p-6 text-accentCyan font-light">Personal Narrative Matrix detailing an uncompromised, structured framework of values, identity, and path.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 font-medium text-white">Creative & Academic Systematic Ideation</td>
+                                <td class="p-6 text-white/60">Disorganized speech transcripts; hundreds of raw text snippets; chaotic voice memos mapping extensive, non-linear philosophies.</td>
+                                <td class="p-6 text-accentCyan font-light">Unified Conceptual Model & Logic Architecture detailing an explicit structure ready for immediate public execution.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="icp" class="min-h-screen w-full flex flex-col justify-center px-6 lg:px-16 py-20 bg-gradient-to-b from-charcoal via-darkNavy/5 to-charcoal relative">
+            <div class="max-w-7xl mx-auto w-full space-y-16">
+                <div class="space-y-4">
+                    <span class="text-xs font-semibold tracking-widest text-white/40 uppercase">Deployment Verticals</span>
+                    <h2 class="text-3xl md:text-5xl font-light tracking-tight text-white">Ideal Consumer Profiles <span class="font-medium text-accentCyan">(ICP)</span></h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    
+                    <div class="border border-white/5 p-8 bg-charcoal flex flex-col justify-between space-y-8 relative">
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-2xl font-light text-white">Vertical A: <br><span class="font-medium text-accentCyan">The Overwhelmed High-Achiever</span></h3>
+                                <span class="text-xs font-mono text-white/30 uppercase tracking-widest">Personal Clarity</span>
+                            </div>
+                            <div class="space-y-4 text-sm font-light text-white/70">
+                                <p><strong>Psychological Profile:</strong> Highly analytical, deeply introspective, and highly expressive. Possesses massive baseline cognitive volume but suffers from acute hyper-segmentation and internal noise friction.</p>
+                                <p><strong>The Core Bottleneck:</strong> Stuck in intense multi-vector personal or career resets where the internal data pool has become so dense it induces operational paralysis.</p>
+                            </div>
+                        </div>
+                        <div class="border-t border-white/10 pt-6 bg-white/5 -mx-8 -mb-8 p-8">
+                            <span class="text-xs font-mono uppercase tracking-widest text-white/40 block mb-2">Buying Motivation</span>
+                            <p class="text-xs font-light text-white/60 leading-relaxed">
+                                Actively rejects prescriptive coaching and traditional therapy's focus on past emotional repair. They buy Clarity for rapid, objective structural maps that visualize their mindscape instantly.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="border border-white/5 p-8 bg-charcoal flex flex-col justify-between space-y-8 relative">
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-2xl font-light text-white">Vertical B: <br><span class="font-medium text-accentCyan">The Transitioning Duo</span></h3>
+                                <span class="text-xs font-mono text-white/30 uppercase tracking-widest">Relationship Clarity</span>
+                            </div>
+                            <div class="space-y-4 text-sm font-light text-white/70">
+                                <p><strong>Psychological Profile:</strong> Intimate partnerships, adult sibling units, or family pairs possessing goodwill but routinely triggering historical, reactive friction loops.</p>
+                                <p><strong>The Core Bottleneck:</strong> An impending high-stakes life pivot (legacy asset consolidation, location shifts, or legal agreements) is exposing deep unaligned internal intentions.</p>
+                            </div>
+                        </div>
+                        <div class="border-t border-white/10 pt-6 bg-white/5 -mx-8 -mb-8 p-8">
+                            <span class="text-xs font-mono uppercase tracking-widest text-white/40 block mb-2">Buying Motivation</span>
+                            <p class="text-xs font-light text-white/60 leading-relaxed">
+                                Wish to bypass intensive emotional diagnostic expenditures associated with traditional marriage counseling. They require a mechanical, highly structured alignment protocol that operates as an objective mirror.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="cta-footer" class="min-h-screen w-full flex flex-col justify-center items-center px-6 lg:px-16 py-20 bg-charcoal border-t border-white/10 relative">
+            <div class="max-w-4xl text-center space-y-8 z-10 w-full">
+                <span class="text-xs font-semibold tracking-widest text-accentCyan uppercase">Deployment Architecture</span>
+                <h2 class="text-4xl md:text-6xl font-light tracking-tight text-white leading-tight">
+                    Reduce Misunderstanding <br><span class="font-medium">At Universal Scale</span>
+                </h2>
+                <div class="max-w-2xl mx-auto space-y-2">
+                     <p class="text-base text-white/60 font-light leading-relaxed">
+                        Bring your chaotic conversations, disjointed ideas, or fragmented corporate vision. Receive definitive structural understanding, authentic alignment, and a clean baseline for natural movement.
+                     </p>
+                </div>
+
+                <div class="max-w-md mx-auto pt-8">
+                    <form class="space-y-4 text-left glass-card p-8 border border-white/10 rounded-none shadow-2xl" onsubmit="event.preventDefault(); alert('Session Request Submitted Framework Successfully Generated.');">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-mono uppercase tracking-widest text-white/50 block">Full Professional Name</label>
+                            <input type="text" required class="w-full bg-charcoal border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-accentCyan rounded-none" placeholder="e.g., Sterling Founder">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-mono uppercase tracking-widest text-white/50 block">Secure Communication Email</label>
+                            <input type="email" required class="w-full bg-charcoal border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-accentCyan rounded-none" placeholder="e.g., target@domain.com">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-mono uppercase tracking-widest text-white/50 block">Primary Scale of Fragmentation</label>
+                            <select class="w-full bg-charcoal border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-accentCyan rounded-none">
+                                <option>Personal Clarity (Individual Thought Matrix)</option>
+                                <option>Relationship Clarity (Strategic Duo Alignment)</option>
+                                <option>Professional Clarity (Leadership Vision Architecture)</option>
+                                <option>Organizational Clarity (Enterprise Strategic Core)</option>
+                            </select>
+                        </div>
+                        <div class="pt-4">
+                            <button type="submit" class="w-full bg-accentCyan text-charcoal font-semibold text-xs uppercase tracking-widest py-4 rounded-none hover:bg-white hover:text-charcoal transition-all duration-300">
+                                Initialize Understanding Protocol
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="absolute bottom-8 left-0 w-full px-6 lg:px-16 flex flex-col sm:flex-row justify-between items-center text-white/30 text-[10px] uppercase tracking-widest font-mono gap-4 sm:gap-0">
+                <span>© 2026 CLARITY PLATFORM CORP. ALL RIGHTS RESERVED.</span>
+                <span>UNDERSTANDING INFRASTRUCTURE FOR HUMAN MEANING</span>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
